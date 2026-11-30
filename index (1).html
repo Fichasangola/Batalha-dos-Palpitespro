@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-AO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Batalha dos Palpites</title>
+<style>
+:root{--bg:#efeae2;--head:#075e54;--in:#fff;--out:#d9fdd3;--tx:#111b21;--sub:#667781;--bar:#f0f2f5;--btn:#25d366;--btn2:#128c7e;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b141a;--head:#202c33;--in:#202c33;--out:#005c4b;--tx:#e9edef;--sub:#8696a0;--bar:#202c33}}
+:root[data-theme="dark"]{--bg:#0b141a;--head:#202c33;--in:#202c33;--out:#005c4b;--tx:#e9edef;--sub:#8696a0;--bar:#202c33}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex;flex-direction:column;max-width:560px;margin:0 auto}
+header{background:var(--head);color:#fff;padding:12px 16px;display:flex;align-items:center;gap:12px}
+.av{width:40px;height:40px;border-radius:50%;background:var(--btn);display:grid;place-items:center;font-size:20px}
+header b{display:block;font-size:16px}header small{opacity:.8;font-size:12px}
+#chat{flex:1;overflow-y:auto;padding:14px 12px;display:flex;flex-direction:column;gap:8px}
+.m{max-width:84%;padding:8px 12px;border-radius:10px;line-height:1.4;font-size:15px;box-shadow:0 1px 1px rgba(0,0,0,.12);white-space:pre-wrap;animation:p .2s ease}
+.in{background:var(--in);align-self:flex-start;border-top-left-radius:2px}
+.out{background:var(--out);align-self:flex-end;border-top-right-radius:2px}
+@keyframes p{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.dots{display:flex;gap:4px;padding:12px}.dots i{width:7px;height:7px;border-radius:50%;background:var(--sub);animation:b 1s infinite}.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+@keyframes b{50%{opacity:.3}}
+.opts{display:flex;flex-direction:column;gap:8px;align-self:stretch;margin-top:2px}
+.opts a,.opts button{display:block;text-align:center;text-decoration:none;border:0;border-radius:24px;padding:13px 16px;font-size:15px;font-weight:600;cursor:pointer;background:var(--btn);color:#06361d;font-family:inherit}
+.opts .alt{background:var(--in);color:var(--btn2);border:1.5px solid var(--btn2)}
+.bar{background:var(--bar);padding:8px 10px;display:flex;gap:8px}
+.bar input{flex:1;border:0;border-radius:22px;padding:12px 16px;font-size:16px;background:var(--in);color:var(--tx);outline:0;min-width:0}
+.bar button{border:0;border-radius:50%;width:46px;height:46px;background:var(--btn2);color:#fff;font-size:20px;cursor:pointer}
+.bar.off{display:none}
+.promo{align-self:stretch;text-align:center;border-radius:16px;padding:18px 14px;background:linear-gradient(135deg,#128c7e,#25d366);color:#fff;box-shadow:0 4px 14px rgba(18,140,126,.35);animation:p .3s ease}
+.promo small{display:block;font-size:12px;letter-spacing:.08em;opacity:.9}
+.promo strong{display:block;font-size:30px;line-height:1.15;margin:4px 0}
+.promo span{font-size:13px;opacity:.95}
+.promo em{display:block;font-style:normal;font-size:11px;opacity:.8;margin-top:8px}
+.opts a{animation:pl 2s infinite}
+@keyframes pl{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
+</style>
+</head>
+<body>
+<header><div class="av">⚽</div><div><b>Batalha dos Palpites 🇦🇴</b><small>online</small></div></header>
+<div id="chat"></div>
+<form class="bar off" id="bar" onsubmit="return false"><input id="inp" autocomplete="off"><button id="go" aria-label="Enviar">➤</button></form>
+<script>
+var ACC="http://kwanzabet.ao/affiliates/?btag=2558625_l388698",CH="https://whatsapp.com/channel/0029Vb8W6ef0gcfQh11Lm02Y";
+var chat=document.getElementById("chat"),bar=document.getElementById("bar"),inp=document.getElementById("inp"),step=0,nome="";
+function sc(){chat.scrollTop=chat.scrollHeight}
+function msg(t,c){var d=document.createElement("div");d.className="m "+c;d.textContent=t;chat.appendChild(d);sc();return d}
+function bot(list,cb){var i=0;(function n(){if(i>=list.length){if(cb)cb();return}
+var t=document.createElement("div");t.className="m in dots";t.innerHTML="<i></i><i></i><i></i>";chat.appendChild(t);sc();
+setTimeout(function(){t.remove();msg(list[i++],"in");n()},700)})()}
+function opts(arr){var o=document.createElement("div");o.className="opts";arr.forEach(function(a){var e=document.createElement(a.href?"a":"button");e.textContent=a.t;if(a.cls)e.className=a.cls;
+if(a.href){e.href=a.href;e.target="_blank";e.rel="noopener"}
+e.onclick=function(){if(a.fn)a.fn(e,o)};o.appendChild(e)});chat.appendChild(o);sc()}
+function ask(ph,type){bar.classList.remove("off");inp.placeholder=ph;inp.type=type||"text";inp.value="";inp.focus()}
+function send(){var v=inp.value.trim();if(!v)return;
+if(step==0){nome=v;msg(v,"out");bar.classList.add("off");step=1;
+bot(["Prazer, "+nome+"! 🤝","Qual é o teu número de telefone?"],function(){ask("O teu telefone","tel")})}
+else if(step==1){if(v.replace(/\D/g,"").length<9){inp.value="";inp.placeholder="Número com 9 dígitos";return}
+msg(v,"out");bar.classList.add("off");step=2;
+bot(["Perfeito, "+nome+"! 🙌","O primeiro requisito é ter uma conta na Kwanza Bet.\nNós estamos sempre a ganhar. Não vendemos sonho. ✅","Já tens conta na Kwanza Bet?"],function(){
+opts([{t:"✅ Já tenho conta",fn:tem},{t:"Ainda não tenho",cls:"alt",fn:nao}])})}}
+function tem(e,o){o.remove();msg("Já tenho conta","out");bot(["Boa! Entra no canal para ganhares connosco na batalha dos palpites. 🏆"],function(){opts([{t:"🏆 Entrar no canal de Fichas",href:CH}])})}
+function nao(e,o){o.remove();msg("Ainda não tenho","out");bot(["Se costumas bater fichas no papel, não te preocupes: aqui tens uma solução melhor. 📝","Queres entrar na batalha dos palpites e ainda não tens conta aberta? É simples.","Abre a tua conta agora e recebe bónus todas as semanas, desde que apostes sempre. 🎁","Bónus de até 400.000 Kz para quem joga a sério. 👇"],function(){promo();
+opts([{t:"🎁 Abrir conta grátis na Kwanza Bet",href:ACC,fn:function(){setTimeout(depois,600)}}])})}
+function promo(){var d=document.createElement("div");d.className="promo";d.innerHTML="<small>🎁 BÓNUS TODAS AS SEMANAS</small><strong>até 400.000 Kz</strong><span>Abre a tua conta grátis e joga a sério</span><em>🔞 Maiores de 18 anos. Joga com responsabilidade.</em>";chat.appendChild(d);sc()}
+var shown=false;function depois(){if(shown)return;shown=true;bot(["Já abriste a conta? Agora entra no canal e ganha connosco! 🏆"],function(){opts([{t:"🏆 Entrar no canal de Fichas",href:CH}])})}
+document.getElementById("go").onclick=send;inp.onkeydown=function(e){if(e.key=="Enter"){e.preventDefault();send()}};
+bot(["Saudações! 👋","Queres ganhar a batalha dos palpites de 1 milhão? ⚽🔥 É simples.","Eu ensino-te em 2 passos:\n1️⃣ Dizes-me o teu nome e telefone\n2️⃣ Abres conta na Kwanza Bet, porque é lá que vais apostar","Primeiro, como te chamas?"],function(){ask("O teu nome")});
+</script>
+</body>
+</html>
